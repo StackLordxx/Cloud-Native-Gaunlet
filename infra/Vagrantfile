@@ -1,0 +1,23 @@
+# Vagrantfile for Cloud-Native Gauntlet
+# Provisions 2 Ubuntu VMs for K3s cluster (master + worker)
+# Run: vagrant up
+Vagrant.configure("2") do |config|
+  config.vm.define "master" do |master|
+    master.vm.box = "ubuntu/focal64"
+    master.vm.hostname = "k3s-master"
+    master.vm.network "private_network", ip: "192.168.56.10", virtualbox__hostonlyadapter: "VirtualBox Host-Only Ethernet Adapter"
+    master.vm.provider "virtualbox" do |vb|
+      vb.memory = 2048
+      vb.cpus = 2
+    end
+  end
+  config.vm.define "worker" do |worker|
+    worker.vm.box = "ubuntu/focal64"
+    worker.vm.hostname = "k3s-worker"
+    worker.vm.network "private_network", ip: "192.168.56.11", virtualbox__hostonlyadapter: "VirtualBox Host-Only Ethernet Adapter"
+    worker.vm.provider "virtualbox" do |vb|
+      vb.memory = 2048
+      vb.cpus = 2
+    end
+  end
+end

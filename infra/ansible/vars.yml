@@ -1,0 +1,4 @@
+# vars.yml
+# Example variables for K3s install (expand as needed)
+k3s_version: v1.29.4+k3s1
+k3s_token: "supersecrettoken"
